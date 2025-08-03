@@ -1,0 +1,45 @@
+<div class="w-[80%] m-auto">
+    <div class="my-5">
+        <h1 class="font-open_sans text-2xl font-semibold">Resume Templates</h1>
+        <div class="grid grid-cols-4 space-x-8">
+            <div *ngFor="let img of tempImage" class="border bg-[#E9F6F6] hover:scale-104 px-2 py-2 cursor-pointer rounded-3xl hover:shadow-[0_10px_20px_rgba(189,226,226,1.00)]" (click)="openDialog(img)">
+                <div [id]='img.temp_id'>
+                    <img [src]='img.temp_photo_url' alt="resume template" class="h-[80%] m-auto w-[80%] rounded-3xl" >
+                </div>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="totalPages > 1" class="flex justify-center items-center mt-4">
+    <button [disabled]="currentPage === 1" (click)="onPrevious()" class="disabled:opacity-25 disabled:hover:bg-[#239E9F] disabled:hover:text-white bg-[#239E9F] hover:bg-white text-white font-bold py-2 px-4 rounded-3xl hover:text-[#239E9F]">
+      Previous
+    </button>
+    <div class="flex bg-white">
+      <ng-container *ngFor="let pageNumber of generatePageNumbers()">
+        <button (click)="onPageChange(pageNumber)" [ngClass]="{'bg-[#239E9F] text-white':pageNumber === currentPage,'bg-white':pageNumber !== currentPage,}" class="text-[#239E9F] font-bold py-2 px-4 rounded-2xl mx-1">
+          {{ pageNumber }}
+        </button>
+      </ng-container>
+    </div>
+    <button [disabled]="currentPage === totalPages" (click)="onNext()" class="disabled:opacity-25 disabled:hover:bg-[#239E9F] disabled:hover:text-white bg-[#239E9F] hover:bg-white text-white hover:text-[#239E9F] font-bold py-2 px-4 rounded-3xl">
+      Next
+    </button>
+  </div>
+
+<div *ngIf="isModalOpen"
+    class="fixed inset-0 z-50 overflow-auto bg-gray-800 bg-opacity-50 flex justify-center items-center ">
+    <div class="bg-white w-100 p-6 widthModal rounded-3xl">       
+        <div class="text-gray-700">
+            <div class="border btn cursor-pointer rounded-3xl">
+                <div [id]='selectedTemplate.temp_id' class="rounded-3xl">
+                    <img [src]='selectedTemplate.temp_photo_url' alt="resume template" class="max-w-screen-xl h-[80vh] rounded-3xl shadow-[4.0px_8.0px_8.0px_rgba(0,0,0,0.38)]" >
+                </div>
+            </div>
+            <div class="flex justify-center space-x-3 mt-5 ">
+                <button class="font-poppins border font-semibold text-lg text-center hover:border-[#239E9F] hover:bg-white hover:border hover:text-[#239E9F] py-3 px-14 bg-[#239E9F] text-white rounded-xl" (click)="useTemplate()">Use Template</button>
+                <button class="hover:bg-[#239E9F] hover:text-white font-poppins font-semibold text-lg text-center px-14 py-3 bg-white border border-[#239E9F] text-[#239E9F] rounded-xl" (click)="closeModal()">Close</button>
+            </div>           
+        </div>
+    </div>    
+</div>
+
+

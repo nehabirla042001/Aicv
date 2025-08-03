@@ -1,0 +1,281 @@
+<div class="container m-auto">
+<!-- carousel.component.html -->
+<div id="indicators-carousel" class="relative hidden md:block max-w-screen-2xl my-5 m-auto" data-carousel="static">
+    <!-- Carousel wrapper -->
+    <div class="relative rounded-lg md:h-80">
+        <!-- Item 1 -->
+        <div *ngIf="currentSlide === 0" class=" duration-700 ease-in-out" data-carousel-item="active">
+            <div class="rounded-3xl bg-[url('../src/assets/images/carouselBg.png')] bg-[#E9F6F6]">
+                <div class="grid grid-cols-2 w-[80%] m-auto">
+                    <div class="content-center">
+                        <div class="font-open_sans text-[#239E9F] text-xl font-bold mb-1">Welcome to Resume Builder</div>
+                        <div class="font-open_sans text-sm font-normal mb-2">Your ultimate tool for crafting ATS-proof resumes and mastering interview preparation. Our platform offers a seamless solution for creating, editing, and managing resumes, ensuring your job application stands out in today's competitive market. With features like ATS-valid resume creation and AI-driven mock interviews, we're here to help you land your dream job.</div>
+                        <div class="font-open_sans text-[#239E9F] font-semibold">Know more</div>
+                    </div>
+                    <div>
+                        <img src="../../assets/images/carousalResume.png" class="h-80" alt="...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Item 2 -->
+        <div *ngIf="currentSlide === 1" class=" duration-700 ease-in-out" data-carousel-item>
+            <div class="h-80 rounded-3xl bg-[url('../src/assets/images/carouselBg.png')] bg-[#E9F6F6]">
+                <div class="grid grid-cols-2 w-[80%] m-auto">
+                    <div class="content-center">
+                        <div class="font-open_sans text-[#239E9F] text-xl font-bold mb-1">Text Editor</div>
+                        <div class="font-open_sans text-sm font-normal mb-2">Lorem Ipsum is simply dummy text of the
+                            printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy</div>
+                        <div class="font-open_sans text-[#239E9F] font-semibold">Know more</div>
+                    </div>
+                    <div>
+                        <img src="../../assets/images/BlondieGrp.png" class="h-80" alt="...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Item 3 -->
+        <div *ngIf="currentSlide === 2" class=" duration-700 ease-in-out" data-carousel-item>
+            <div class="h-80 rounded-3xl bg-[url('../src/assets/images/carouselBg.png')] bg-[#E9F6F6]">
+                <div class="grid grid-cols-2 w-[80%] m-auto">
+                    <div class="content-center">
+                        <div class="font-open_sans text-[#239E9F] text-xl font-bold mb-1">Text Editor</div>
+                        <div class="font-open_sans text-sm font-normal mb-2">Lorem Ipsum is simply dummy text of the
+                            printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy</div>
+                        <div class="font-open_sans text-[#239E9F] font-semibold">Know more</div>
+                    </div>
+                    <div>
+                        <img src="../../assets/images/Ischeduling.png" class="h-80" alt="...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div *ngIf="currentSlide === 3" class=" duration-700 ease-in-out" data-carousel-item>
+            <img src="../../assets/images/Homemarquee.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <div *ngIf="currentSlide === 4" class=" duration-700 ease-in-out" data-carousel-item>
+            <img src="../../assets/images/Signin-up01.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div> -->
+    </div>
+    <!-- Slider indicators -->
+    <div class="absolute z-30 flex -translate-x-1/2 space-x-3 rtl:space-x-reverse bottom-5 left-1/2">
+        <button *ngFor="let slide of [0, 1, 2, 3, 4]" type="button"
+            [class]="{ 'w-3 h-3 rounded-full': true, 'bg-black': currentSlide === slide, 'bg-gray-300': currentSlide !== slide }"
+            [attr.aria-current]="currentSlide === slide ? 'true' : 'false'" [attr.aria-label]="'Slide ' + (slide + 1)"
+            (click)="goToSlide(slide)"></button>
+    </div>
+    <!-- Slider controls -->
+    <button type="button"
+        class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        (click)="prevSlide()" data-carousel-prev>
+        <!-- Previous arrow -->
+        <span
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#239E9F] bg-white bg-gray-800/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-4 h-4 text-[#239E9F]   rtl:rotate-180" aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 1 1 5l4 4" />
+            </svg>
+            <span class="sr-only">Previous</span>
+        </span>
+    </button>
+    <button type="button"
+        class="absolute  top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        (click)="nextSlide()" data-carousel-next>
+        <!-- Next arrow -->
+        <span
+            class="inline-flex border border-[#239E9F] bg-white items-center justify-center w-10 h-10 rounded-full bg-gray-800/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-4 h-4 text-[#239E9F] rtl:rotate-180" aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="m1 9 4-4-4-4" />
+            </svg>
+            <span class="sr-only">Next</span>
+        </span>
+    </button>
+</div>
+
+<div class="flex flex-row sm:flex-row justify-between items-center px-4 space-y-4">
+    <div class="flex flex-row sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+    <button tourAnchor="resume-history" (click)="selectedTab = 'Resume'"
+        [ngClass]="{' text-[#239E9F] btnBGSelected': selectedTab === 'Resume', ' text-gray-400': selectedTab !== 'Resume'}"
+        class="border border-dark btnBG tab-button text-sm px-4 py-2 sm:text-base sm:px-6 sm:py-2 text-center inline-block rounded-full cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">Resume
+        History</button>
+    <button tourAnchor="interview-history" (click)="selectedTab = 'Interview'"
+        [ngClass]="{'text-[#239E9F] btnBGSelected': selectedTab === 'Interview', ' text-gray-400': selectedTab !== 'Interview'}" (click)="InterviewHistory()"
+        class="border border-dark btnBG tab-button text-sm px-4 py-2 sm:text-base sm:px-6 sm:py-2 text-center inline-block rounded-full cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">Interview
+        History</button>
+    <button tourAnchor="job-search" (click)="selectedTab = 'JobSearch'"
+        [ngClass]="{'text-[#239E9F] btnBGSelected': selectedTab === 'JobSearch', 'text-gray-400': selectedTab !== 'JobSearch'}" (click)="JobSearch()"       
+        class="border border-dark btnBG tab-button text-sm px-4 py-2 sm:text-base sm:px-6 sm:py-2 text-center inline-block rounded-full cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">
+        Job Search</button>
+    </div>
+        <button tourAnchor="add-new-resume" (click)="toggleModal()"
+        class="border border-dark bg-[#239E9F] text-white hover:text-black tab-button text-sm px-4 py-2 sm:text-base sm:px-6 sm:py-2 text-center space-x-2 inline-flex items-center rounded-full cursor-pointer transition duration-300 ease-in-out hover:bg-[#E9F5F5]">
+        <svg height="16" width="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#fafafa" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344V280H168c-13.3 0-24-10.7-24-24s10.7-24 24-24h64V168c0-13.3 10.7-24 24-24s24 10.7 24 24v64h64c13.3 0 24 10.7 24 24s-10.7 24-24 24H280v64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></svg>
+        <span *ngIf="selectedTab != 'Interview'" class="hidden md:block">Add New</span>
+        <span *ngIf="selectedTab === 'Interview'" class="hidden md:block">Start New Interview</span>
+    </button>
+</div>
+<!-- Tab Content 1 -->
+<div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 pt-4 md:grid-cols-3 lg:grid-cols-5 gap-4 w-full" *ngIf="selectedTab === 'Resume'">
+        <div *ngFor="let card of data; let i = index" class="">
+            <img src="../../assets/images/ResumeHistoryPlaceHolder.png" alt="">
+        </div>
+    </div>
+    <div *ngIf="totalPages > 1" class="flex justify-center items-center mt-4">
+        <button [disabled]="currentPage === 1" (click)="onPrevious()"
+            class="disabled:opacity-25 disabled:hover:bg-[#239E9F] disabled:hover:text-white bg-[#239E9F] hover:bg-white text-white font-bold py-2 px-4 rounded-3xl hover:text-[#239E9F]">
+            Previous
+        </button>
+        <div class="flex bg-white">
+            <ng-container *ngFor="let pageNumber of generatePageNumbers()">
+                <button (click)="onPageChange(pageNumber)"
+                    [ngClass]="{'bg-[#239E9F] text-white':pageNumber === currentPage,'bg-white':pageNumber !== currentPage,}"
+                    class="text-[#239E9F] font-bold py-2 px-4 rounded-2xl mx-1">
+                    {{ pageNumber }}
+                </button>
+            </ng-container>
+        </div>
+        <button [disabled]="currentPage === totalPages" (click)="onNext()"
+            class="disabled:opacity-25 disabled:hover:bg-[#239E9F] disabled:hover:text-white bg-[#239E9F] hover:bg-white text-white hover:text-[#239E9F] font-bold py-2 px-4 rounded-3xl">
+            Next
+        </button>
+    </div>
+</div>
+<!-- Tab Content 2 -->
+<div *ngIf="selectedTab === 'Interview'">
+    <div class="grid grid-cols-1 sm:grid-cols-2 pt-4 md:grid-cols-3 lg:grid-cols-4 gap-4 px-4">
+        <div *ngFor="let card of data; let i = index" class="justify-self-center">
+            <img src="../../assets/images/interviewHistoryPlaceholder.png" alt="">
+        </div>
+    </div>
+    <div class="text-center my-8">
+        <button (click)="toggleModal()"
+            class="border border-dark bg-[#239E9F] tab-button text-sm px-4 py-2 sm:text-base sm:px-6 sm:py-2 text-center inline-flex items-center rounded-2xl cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">
+            <svg class="mr-2" width="20" height="19" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 22.5C17.5 22.5 22 18 22 12.5C22 7 17.5 2.5 12 2.5C6.5 2.5 2 7 2 12.5C2 18 6.5 22.5 12 22.5Z"
+                    stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8 12.5H16" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 16.5V8.5" stroke="black" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <span *ngIf="selectedTab === 'Interview'">Add New Resume</span>
+        </button>
+    </div>
+</div>
+<!-- Tab Content 3 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 pt-4 md:grid-cols-3 lg:grid-cols-4" *ngIf="selectedTab === 'JobSearch'">
+    <div *ngFor="let card of data; let i = index" class="justify-self-center">
+    </div>
+</div>
+<!-- Modal -->
+<div *ngIf="isModalOpen"
+    class="fixed inset-0 z-50 overflow-auto bg-gray-800 bg-opacity-50 flex justify-center items-center">
+    <div class="bg-white w-100 p-6 widthModal rounded-2xl">
+        <div class="flex justify-between items-center">
+            <h2 class="text-lg font-semibold mb-4"></h2>
+            <button (click)="toggleModal()"
+                class="rounded-full btnBorder p-2 hover:bg-gray-200 transition duration-300 ease-in-out">
+                <svg class="w-3 h-3 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="text-gray-700">
+            <!-- Tab Modal Button -->
+            <div class="grid grid-cols-3 gap-4">
+                <!-- <button (click)="selectedTabModal = 'CreateScratch'"
+                    [ngClass]="{'btnBGSelected': selectedTabModal === 'CreateScratch', 'text-black': selectedTabModal !== 'CreateScratch'}"
+                    class="border rounded-2xl  btnBG tab-button border-dark text-black px-5 py-2 text-center inline-block cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">
+                    Create From Scratch</button> -->
+                <button (click)="selectedTabModal = 'UploadResume'"
+                    [ngClass]="{'btnBGSelected ': selectedTabModal === 'UploadResume', 'text-black': selectedTabModal !== 'UploadResume'}"
+                    class="text-sm border font-poppins font-semibold border-[#65BBBC] rounded-xl btnBG tab-button border-dark text-black px-5 py-2 text-center inline-block cursor-pointer transition duration-300 ease-in-out hover:bg-gray-200">
+                    Create Resume</button>
+            </div>
+            <!-- Tab Modal Content 1 -->
+            <!-- <textarea placeholder="Add Job Description here" *ngIf="selectedTabModal === 'CreateScratch'" rows="5"
+                class="resize-none border border-gray-300 w-96 p-4 my-2 focus:outline-none btnBorder TextAreaWidth rounded-2xl"></textarea> -->
+            <!-- Tab Modal Content 2 -->
+            <div class="flex flex-col items-center justify-center w-full h-50 my-4"
+                *ngIf="selectedTabModal === 'UploadResume'">
+                <!-- <label for="dropzone-file"
+                    class="flex flex-col items-center justify-center w-full h-52 my-4 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer  bg-white hover:border-gray-500 hover:bg-gray-600">
+                    <div *ngIf="!resume" class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <svg class="w-8 h-8 mb-4 text-gray-500 text-gray-400" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
+                        </svg>
+                        <p class="mb-2 text-sm text-gray-500 text-gray-400"><span class="font-semibold">
+                            </span> Upload your Resume here</p>
+                        <p class="text-xs text-gray-500 text-gray-400">
+                            <span class="border px-5 py-2 rounded-lg btn">Choose File</span>
+                        </p>
+                    </div>
+                    <div *ngIf="resume" class="text-2xl font-semibold text-center">
+                        upload {{ resume.name }} ?
+                    </div>
+                    <input id="dropzone-file" (change)="onFileSelected($event)" type="file" class="hidden" />
+                </label> -->
+                <div class="w-full space-y-4">
+                    <form [formGroup]="Jd_prediction" class="w-full space-y-4">
+                        <input tourAnchor="job-title" type="text" id="jobTitle"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400"
+                            placeholder="Job Title" />
+                        <div class="border rounded-full bg-white max-w-52">
+                            <div class="space-x-5 grid grid-cols-2">
+                                    <button tourAnchor="job-description" (click)="descOrLink()" [ngClass]="{'bg-[#4FB1B2] text-white':selectedOption,'text-[#4FB1B2]':!selectedOption}" class=" rounded-full">Description</button>
+                                    <button tourAnchor="job-description-link" (click)="descOrLink()" [ngClass]="{'bg-[#4FB1B2] text-white':!selectedOption, 'text-[#4FB1B2]':selectedOption}" class="text-[#4FB1B2] rounded-full">Link</button>
+                            </div>
+                        </div>
+                        <textarea tourAnchor="jD"  formControlName="Jd_or_Link"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:border-blue-500 block w-full p-2.5 placeholder-gray-400 focus:ring-blue-500 min-h-28"
+                            [placeholder]="selectedOption ? 'Job Description' : 'Job Link*'" name="" id="JobDescription" ></textarea>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- <button *ngIf="selectedTabModal === 'CreateScratch'" (click)="createFromScratch()"
+            class="mt-4 px-4 py-2 btnBGSelected text-white  rounded-lg">Continue</button> -->
+        <button *ngIf="selectedTabModal === 'UploadResume'" (click)="jdPredictionAndAtsScore()"
+            class="mt-4 text-sm px-6 py-2 bg-[#4FB1B2] text-white  rounded-lg">Continue</button>
+    </div>
+
+</div>
+</div>
+
+<tour-step-template >
+    <ng-template let-step="step">
+        <mat-card (click)="$event.stopPropagation()" class="!rounded-xl !text-white !px-4 !py-2">
+
+            <mat-card-title class="!flex !justify-between !mt-2">
+                <div class="">{{step?.title}}</div>
+                <mat-icon class="title-close cursor-pointer" (click)="tourService.end()">close</mat-icon>
+            </mat-card-title>
+
+            <mat-card-content [innerHTML]="step?.content"></mat-card-content>
+
+            <mat-card-actions align="start">                              
+                <button
+                    mat-button
+                    class="next !bg-white !text-[#239E9F] !rounded-xl px-4 py-1 cursor-pointer hover:!bg-[#BDE2E2] hover:!text-white"
+                    (click)="tourService.end()"
+                >   Skip
+                </button>
+                <!-- <button
+                    mat-button
+                    (click)="tourService.end()"
+                    *ngIf="!tourService.hasNext(step)"
+                >
+                    {{step?.endBtnTitle}}
+                </button> -->
+            </mat-card-actions>
+
+        </mat-card>
+    </ng-template>
+</tour-step-template>

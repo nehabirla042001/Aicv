@@ -1,0 +1,28 @@
+<div *ngIf="checkRoute() !== '/account' && checkRoute() !== '/uploadresume' && checkRoute() !== '/create-resume' && checkRoute() !== '/'">
+  <app-header></app-header>   
+    <router-outlet />
+</div>
+
+<div *ngIf="checkRoute() === '/'" class="container mx-auto">
+  <app-header></app-header>   
+    <router-outlet />
+  <app-footer></app-footer>
+</div>
+
+<div *ngIf="checkRoute() === '/create-resume'" class="w-[98%] m-auto">
+  <router-outlet />
+</div>
+
+<div *ngIf="(loader.isLoading | async) && checkRoute() !== '/score'" class="spinner-overlay">
+    <mat-spinner color="primary"></mat-spinner>
+</div>
+
+
+<div *ngIf="(loader.isLoading | async) && checkRoute() === '/score'" class="ats-overlay">
+  <img src="../assets/images/Animation - 1713421439411.gif" height="250px" width="250px" alt="">
+</div>
+
+<app-signup *ngIf="checkRoute() === '/account'"></app-signup>
+
+<app-upload-resume *ngIf="checkRoute() === '/uploadresume'"></app-upload-resume>
+

@@ -1,0 +1,84 @@
+<section class="min-h-[90%] space-y-6 px-4 sm:px-6 lg:px-8" id="score">
+    <div class="text-center font-poppins text-3xl sm:text-4xl text-[#239E9F]">
+        <div class="font-open_sans font-semibold text-5xl">{{router.url !== '/finalScore' ? 'Current Resume Score' : 'New ATS Score'}}</div>
+    </div>
+
+    <div class="grid border grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center w-full sm:w-[90%] m-auto px-4 py-2 rounded-2xl">
+        <div class="flex flex-col space-y-2 sm:space-y-4">
+            <div class="font-open_sans text-lg sm:text-2xl text-black font-semibold">{{UserName}}</div>
+            <div class="font-open_sans text-sm"><span class="font-semibold">Comment: </span>{{ScoreRes['Overall ATS Message']}}</div>
+            <div>
+                <button (click)="openPDF()" class="hover:hover:scale-110 shadow-2xl font-poppins text-base sm:text-lg bg-[#239E9F] px-3 sm:px-4 py-2 rounded-lg text-white">Download PDF</button>
+            </div>
+        </div>
+        <div class="flex justify-center">
+    <canvas [id]="router.url !== '/finalScore' ? 'OverAllScore': 'stackedColumnChart'" style="width: 700px; height: 65px;" class="max-h-[200px] w-full"></canvas>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-3 w-[80%] m-auto md:flex-row md:justify-between gap-4 sm:gap-6 min-h-[300px]">
+        <div class="container border rounded-lg flex flex-col md:w-[85%]">
+            <div class="ml-2 sm:ml-4 my-2">
+                <div class="font-inter text-base sm:text-lg font-normal text-[#9291A5]">
+                    Section
+                </div>
+                <div class="font-inter font-bold text-lg sm:text-2xl">
+                    Experience
+                </div>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="flex justify-center my-2 sm:my-5">
+                <canvas id="ExperienceScorechart" class="max-h-[150px] sm:max-h-[200px] w-full rounded-full">{{ ExperienceScorechart }}</canvas>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="ml-2 sm:ml-4 my-2">
+                <ol type="1" class="text-sm sm:text-base">
+                    <li>{{ScoreRes['Experience Message']}}</li>
+                </ol>
+            </div>
+        </div>
+        <div class="container border rounded-lg flex flex-col md:w-[85%]">
+            <div class="ml-2 sm:ml-4 my-2">
+                <div class="font-inter text-base sm:text-lg font-normal text-[#9291A5]">
+                    Section
+                </div>
+                <div class="font-inter font-bold text-lg sm:text-2xl">
+                    Formatting
+                </div>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="flex justify-center my-2 sm:my-5">
+                <canvas id="FormattingScorechart" class="max-h-[150px] sm:max-h-[200px] w-full rounded-full">{{ FormattingScorechart }}</canvas>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="ml-2 sm:ml-4 my-2">
+                <ol type="1" class="text-sm sm:text-base">
+                    <li>{{ScoreRes['Formatting Message']}}</li>
+                </ol>
+            </div>
+        </div>
+        <div class="container border rounded-lg flex flex-col md:w-[85%]">
+            <div class="ml-2 sm:ml-4 my-2">
+                <div class="font-inter text-base sm:text-lg font-normal text-[#9291A5]">
+                    Section
+                </div>
+                <div class="font-inter font-bold text-lg sm:text-2xl">
+                    Relevancy
+                </div>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="flex justify-center my-2 sm:my-5">
+                <canvas id="RelavancyScorechart" class="max-h-[150px] sm:max-h-[200px] w-full rounded-full">{{ RelavancyScorechart }}</canvas>
+            </div>
+            <hr class="my-3 sm:my-5" />
+            <div class="ml-2 sm:ml-4 my-2">
+                <ol type="1" class="text-sm sm:text-base">
+                    <li>{{ScoreRes['Skill Relevancy Message']}}</li>
+                </ol>
+            </div>
+        </div>        
+    </div>
+    <div class="flex justify-center">
+        <button (click)="continue()" class="font-poppins text-lg sm:text-2xl bg-[#239E9F] hover:hover:scale-110 shadow-2xl px-6 sm:px-8 tracking-wider py-2 rounded-lg text-white">{{router.url !== '/finalScore' ? 'Continue' : 'Back To Dashboard'}}</button>
+    </div>       
+</section>

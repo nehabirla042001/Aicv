@@ -1,0 +1,548 @@
+<div class="md:grid md:grid-cols-2 gap-3 mt-2 min-h-full">
+    <!-- User Input Form -->
+    <div id="Section1" class="w-[95%] mx-auto">
+        <h1 class="flex justify-between md:text-center md:block ">{{resumeTitle}}
+            <button (click)="showHideResume()">
+                <svg class="md:hidden" xmlns="http://www.w3.org/2000/svg" height="30" width="30" viewBox="0 0 448 512">
+                    <path fill="#63E6BE"
+                        d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                </svg>
+            </button>
+        </h1>
+        <div class="mb-4">
+            <div class="flex justify-between mb-2">
+                <span class="font-open_sans">Resume Score: <span
+                        [ngClass]="{'text-[#D9534F]':color === '#D9534F' ,'text-[#F0AD4E]':color === '#F0AD4E','text-[#5CB85C]':color === '#5CB85C'}">{{AtsScore}}%</span></span>
+            </div>
+            <mat-progress-bar class="custom-progress-bar" mode="determinate" [value]="AtsScore"></mat-progress-bar>
+        </div>
+        <div class="flex">
+            <div class="w-[12%]">
+                <mat-vertical-stepper #stepper (selectionChange)="navigateSection($event)" [linear]="true"
+                    [selectedIndex]="selectedStep" class="h-full">
+                    <mat-step *ngFor="let step of steps; let i = index">
+                        <ng-template matStepLabel>{{ step.label }}</ng-template>
+                        <!-- You can customize step content here if needed -->
+                    </mat-step>
+                </mat-vertical-stepper>
+
+                <!-- <mat-vertical-stepper (selectionChange)="navigateSection($event)" [selectedIndex]="selectedStep" #stepper labelPosition="bottom">                               
+                    <mat-step label="Profile" state="Profile" class="flex">                    
+                    </mat-step>
+    
+                    <mat-step label="Experience" state="Experience">                    
+                    </mat-step>
+    
+                    <mat-step label="Education" state="Education">                        
+                    </mat-step>
+    
+                    <mat-step label="Projects" state="Projects">                       
+                    </mat-step>
+    
+                    <mat-step label="Skills" state="Skills">                        
+                    </mat-step>
+                </mat-vertical-stepper>             -->
+            </div>
+            <div class="w-[85%] px-4">
+                <div *ngIf="selectedStep === 0">
+                    <form [formGroup]="personalDetails" class="">
+                        <div>
+                            <div class="font-poppins font-medium text-lg mb-2 tracking-wide">Profile</div>
+                            <div class="flex flex-wrap -mx-3 mb-2">
+                                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-first_name">
+                                        First Name
+                                    </label>
+                                    <input formControlName="first_name" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-first_name" type="text" placeholder="First name">
+                                </div>
+                                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-last_name">
+                                        Last Name
+                                    </label>
+                                    <input formControlName="last_name" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-last_name" type="text" placeholder="Last name">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap -mx-3 mb-2">
+                                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-email">
+                                        Email
+                                    </label>
+                                    <input formControlName="email" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-email" type="text" placeholder="Email">
+                                </div>
+                                <div class="w-full md:w-1/2 px-3">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-phone">
+                                        Phone
+                                    </label>
+                                    <input formControlName="phone_number" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-phone" type="text" placeholder="phone">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap -mx-3 mb-2">
+                                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-job_roll">
+                                        Job Title
+                                    </label>
+                                    <input formControlName="job_roll" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-job_roll" type="text" placeholder="Job Role">
+                                </div>
+                                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-linked-in">
+                                        Linked In
+                                    </label>
+                                    <input formControlName="linkedin" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-linked-in" type="text" placeholder="linkedin">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap -mx-3 mb-2">
+                                <div class="w-full px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-location">
+                                        Address
+                                    </label>
+                                    <input formControlName="location" (change)="updateTemplate($event)"
+                                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded-2xl py-2 px-4"
+                                        id="grid-location" type="text" placeholder="Address">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap -mx-3 mb-2">
+                                <div class="w-full px-3 mb-6 md:mb-0">
+                                    <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                        for="grid-summary">
+                                        Professional Summary
+                                        <div class="my-4"><span class="text-[#239E9F]">Tips: </span><span
+                                                class="font-poppins font-semibold">write 50-200 characters to increase
+                                                interview chances</span></div>
+                                    </label>
+                                    <div class="bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4 space-y-4">
+                                        <div class="w-full">
+                                            <ngx-editor class="bg-[#F3FFFF] w-full font-poppins font-normal text-lg"
+                                                [editor]="editor" formControlName="summery"
+                                                (input)="updateTemplates($event,'grid-summery')"
+                                                [placeholder]="'Type here...'">
+                                                <ngx-editor-menu [editor]="editor"
+                                                    [toolbar]="toolbar"></ngx-editor-menu></ngx-editor>
+                                        </div>
+                                        <div class="flex space-x-5 justify-end">
+                                            <button (click)="enhanceText(0)"
+                                                class="bg-[#3A3A3C] text-white text-xs tracking-wider md:text-sm rounded-3xl flex space-x-1 md:px-4 md:py-2">
+                                                <img src="../../assets/images/magic.svg" alt=""><span
+                                                    class="font-poppins text-xs md:text-sm tracking-wider">Suggested By
+                                                    AI</span></button>
+                                            <button (click)="generateSummary()"
+                                                class="bg-[#239E9F] text-white tracking-wider md:text-sm rounded-3xl flex space-x-1 md:px-4 md:py-2"><img
+                                                    src="../../assets/images/fi_7104130.svg" alt=""><span
+                                                    class="font-poppins">AI Words</span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-6">
+                            <!-- <button matStepperPrevious
+                                class="my-3 font-poppins font-semibold text-lg text-[#239E9F] border border-[#239E9F] bg-white px-5 py-2 rounded-3xl"
+                                (click)="resumeTemplate()">Back</button> -->
+                            <button (click)="goForward(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-white bg-[#239E9F] px-5 py-2 rounded-3xl">Next</button>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="selectedStep === 1">
+                    <form [formGroup]="experience" class="">
+                        <div formArrayName="experience">
+                            <div class="Poppins font-medium text-lg mb-2 tracking-wide">Experience</div>
+                            <div *ngFor="let experianceGroup of experienceArray.controls; let i = index"
+                                [formGroupName]="i" class="">
+                                <div class="border space-y-4 mt-4 px-2 py-2 rounded-3xl">
+                                    <div class="flex flex-wrap -mx-3 mb-6">
+                                        <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-job_title{{i}}" (change)="updateTemplate($event)">
+                                                Job Title / Designation
+                                            </label>
+                                            <input formControlName="job_title" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-job_title{{i}}" type="text"
+                                                placeholder="Job Title / Designation">
+                                        </div>
+                                        <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-company{{i}}">
+                                                Company
+                                            </label>
+                                            <input formControlName="company" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-company{{i}}" type="text" placeholder="Company">
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap -mx-3 mb-6">
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-start_date_exp{{i}}">
+                                                Start Date
+                                            </label>
+                                            <input formControlName="start_date" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-start_date_exp{{i}}" type="date">
+                                        </div>
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-end_date_exp{{i}}">
+                                                End Date
+                                            </label>
+                                            <input formControlName="end_date" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-end_date_exp{{i}}" type="date">
+                                        </div>
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-city_exp{{i}}">
+                                                City
+                                            </label>
+                                            <input formControlName="city" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-city_exp{{i}}" type="text" placeholder="City">
+                                        </div>
+                                    </div>
+                                    <div class="-mx-3 mb-6">
+                                        <div class="w-full px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-description">
+                                                Description
+                                            </label>
+                                            <div class="bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4 space-y-4">
+                                                <div class="w-full">
+                                                    <ngx-editor id="description_exp{i}"
+                                                        class="bg-[#F3FFFF] w-full font-poppins font-normal text-lg"
+                                                        [editor]="experianceeditor(i)" formControlName="description"
+                                                        (input)="updateTemplates($event,'description_exp'+ i)"
+                                                        [placeholder]="'Type here...'">
+                                                        <ngx-editor-menu [editor]="experianceeditor(i)"
+                                                            [toolbar]="toolbar"></ngx-editor-menu>
+                                                    </ngx-editor>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-6">
+                            <button (click)="goBack(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-[#239E9F] border border-[#239E9F] bg-white px-5 py-2 rounded-3xl">Back</button>
+                            <button (click)="goForward(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-white bg-[#239E9F] px-5 py-2 rounded-3xl">Next</button>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="selectedStep === 2">
+                    <form [formGroup]="education">
+                        <div formArrayName="education">
+                            <div class="Poppins font-medium text-lg mb-2 tracking-wide">Education</div>
+                            <div *ngFor="let educationGroup of educationArray.controls; let i = index"
+                                [formGroupName]="i" class="">
+                                <div class="border space-y-4 mt-4 px-2 py-2 rounded-3xl">
+                                    <div class="Poppins font-medium text-lg mb-2 tracking-wide">{{i === 0 ? 'Secondary
+                                        Education' : 'Higher Secondary Education'}}</div>
+                                    <div class="flex flex-wrap -mx-3 mb-6">
+                                        <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-degree{{i}}">
+                                                Degree
+                                            </label>
+                                            <input formControlName="degree" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-degree{{i}}" type="text" placeholder="Degree">
+                                        </div>
+                                        <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-school">
+                                                Institution
+                                            </label>
+                                            <input formControlName="school" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-school{{i}}" type="text"
+                                                placeholder="University/School/College...">
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap -mx-3 mb-6">
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-start_date{{i}}">
+                                                Start Date
+                                            </label>
+                                            <input formControlName="start_date" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-start_date{{i}}" type="date">
+                                        </div>
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-end_date{{i}}">
+                                                End Date
+                                            </label>
+                                            <input formControlName="end_date" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-end_date{{i}}" type="date">
+                                        </div>
+                                        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-city{{i}}">
+                                                City
+                                            </label>
+                                            <input formControlName="city" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-city{{i}}" type="text" placeholder="City">
+                                        </div>
+                                    </div>
+                                    <div class="-mx-3 mb-6">
+                                        <div class="w-full px-3 mb-6 md:mb-0">
+                                            <label
+                                                class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                                for="grid-description">
+                                                Description
+                                            </label>
+                                            <textarea formControlName="description" (change)="updateTemplate($event)"
+                                                class="font-poppins font-normal min-h-36 text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                                id="grid-description{{i}}" type="text"
+                                                placeholder="Description"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-6">
+                            <button (click)="goBack(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-[#239E9F] border border-[#239E9F] bg-white px-5 py-2 rounded-3xl">Back</button>
+                            <button (click)="goForward(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-white bg-[#239E9F] px-5 py-2 rounded-3xl">Next</button>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="selectedStep === 3">
+                    <form [formGroup]="project_data">
+                        <div class="mb-2">
+                            <div class="Poppins font-medium text-lg mb-2 tracking-wide">Projects</div>
+                            <div class="grid">
+                                <div class="flex flex-col space-y-2 -mx-3">
+                                    <div class="w-full  px-3 md:mb-0">
+                                        <label
+                                            class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                            for="grid-project-name">
+                                            Project Name
+                                        </label>
+                                        <input formControlName="t1" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-name0" type="text" placeholder="Project Name">
+                                    </div>
+                                    <div class="w-full  px-3">
+                                        <label class="font-poppins font-normal text-sm tracking-wide text-[#6B7280]"
+                                            for="grid-project-details">
+                                            Project Details
+                                        </label>
+                                        <textarea formControlName="p1" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal min-h-36 text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-details0" type="text"
+                                            placeholder="Project Details"></textarea>
+                                    </div>
+                                    <div class="w-full flex justify-end space-x-2">
+                                        <button (click)="enhanceText(1)"
+                                            class="font-poppins font-semibold text-center tracking-wide bg-[#3A3A3C] px-3 py-2 border rounded-3xl text-white">
+                                            <div class="flex space-x-1">
+                                                <img src="../../assets/images/magic.svg" height="18" width="18" alt="">
+                                                <span class="hidden lg:block">Rewrite by AI</span>
+                                            </div>
+                                        </button>
+                                        <button (click)="generateProject(1)"
+                                            class="bg-[#239E9F] text-white tracking-wider md:text-sm rounded-3xl flex space-x-1 md:px-3 md:py-2"><img
+                                                src="../../assets/images/fi_7104130.svg" alt=""><span
+                                                class="font-poppins">AI Words</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-2 -mx-3">
+                                    <div class="w-full  px-3 mb-6 md:mb-0">
+                                        <label
+                                            class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                            for="grid-project-name">
+                                            Project Name
+                                        </label>
+                                        <input formControlName="t2" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-name1" type="text" placeholder="Project Name">
+                                    </div>
+                                    <div class="w-full  px-3">
+                                        <label
+                                            class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                            for="grid-project-details">
+                                            Project Details
+                                        </label>
+                                        <textarea formControlName="p2" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal min-h-36 text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-details1" type="text"
+                                            placeholder="Project Details"></textarea>
+                                    </div>
+                                    <div class="w-full flex justify-end space-x-2">
+                                        <button (click)="enhanceText(2)"
+                                            class="font-poppins font-semibold text-center tracking-wide bg-[#3A3A3C] px-3 py-2 border rounded-3xl text-white">
+                                            <div class="flex space-x-1">
+                                                <img src="../../assets/images/magic.svg" height="18" width="18" alt="">
+                                                <span class="hidden lg:block">Rewrite by AI</span>
+                                            </div>
+                                        </button>
+                                        <button (click)="generateProject(2)"
+                                            class="bg-[#239E9F] text-white tracking-wider md:text-sm rounded-3xl flex space-x-1 md:px-3 md:py-2"><img
+                                                src="../../assets/images/fi_7104130.svg" alt=""><span
+                                                class="font-poppins">AI Words</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-2 -mx-3">
+                                    <div class="w-full  px-3 mb-6 md:mb-0">
+                                        <label
+                                            class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                            for="grid-project-name">
+                                            Project Name
+                                        </label>
+                                        <input formControlName="t3" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-name2" type="text" placeholder="Project Name">
+                                    </div>
+                                    <div class="w-full  px-3">
+                                        <label
+                                            class="font-poppins font-normal text-sm tracking-wide text-[#6B7280] mb-2"
+                                            for="grid-project-details">
+                                            Project Details
+                                        </label>
+                                        <textarea formControlName="p3" (change)="updateTemplate($event)"
+                                            class="font-poppins font-normal min-h-36 text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4"
+                                            id="grid-project-details2" type="text"
+                                            placeholder="Project Details"></textarea>
+                                    </div>
+                                    <div class="w-full flex justify-end space-x-2">
+                                        <button (click)="enhanceText(3)"
+                                            class="font-poppins font-semibold text-center tracking-wide bg-[#3A3A3C] px-3 py-2 border rounded-3xl text-white">
+                                            <div class="flex space-x-1">
+                                                <img src="../../assets/images/magic.svg" height="18" width="18" alt="">
+                                                <span class="hidden lg:block">Rewrite by AI</span>
+                                            </div>
+                                        </button>
+                                        <button (click)="generateProject(3)"
+                                            class="bg-[#239E9F] text-white tracking-wider md:text-sm rounded-3xl flex space-x-1 md:px-3 md:py-2"><img
+                                                src="../../assets/images/fi_7104130.svg" alt=""><span
+                                                class="font-poppins">AI Words</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-6">
+                            <button (click)="goBack(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-[#239E9F] border border-[#239E9F] bg-white px-5 py-2 rounded-3xl">Back</button>
+                            <button (click)="goForward(stepper)"
+                                class="my-3 font-poppins font-semibold text-lg text-white bg-[#239E9F] px-5 py-2 rounded-3xl">Next</button>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="selectedStep === 4">
+                    <div>
+                        <div class="my-2">
+                            <div class="font-poppins font-semibold text-[20px]">Skills</div>
+                            <span class="font-poppins font-medium"><span class="text-[#239E9F]">Tips:</span> Include
+                                applicable professional competencies and proficiencies.</span>
+                        </div>
+                        <mat-chip-listbox aria-label="Fish selection" [selectable]="true" [multiple]="true"
+                            [(ngModel)]="resume_skills" name="Skills">
+                            <!-- <mat-chip-option color="basic" value="Communication">Communication</mat-chip-option> -->
+                            <div *ngFor="let item of selectedSkills" (click)="addRemoveSkill(item)">
+                                <mat-chip-option [value]="item"
+                                    style="background-color: #FFFFFF; color: #6B7280 !important;" [selected]="true"
+                                    class="p-3 font-open_sans">
+                                    {{item}}
+                                </mat-chip-option>
+                            </div>
+                        </mat-chip-listbox>
+                    </div>
+                    <div>
+                        <div class="font-poppins font-semibold text-[20px]">
+                            Select Skills
+                        </div>
+                        <mat-chip-listbox class="my-3 space-x-3">
+                            <div *ngFor="let item of suggestedSkills" (click)="addRemoveSkill(item)">
+                                <mat-chip-option [value]="item" class="p-3 font-open_sans !bg-[white] border">
+                                    {{item}}
+                                </mat-chip-option>
+                            </div>
+                        </mat-chip-listbox>
+                    </div>
+                    <input
+                        class="font-poppins font-normal text-lg w-full bg-[#F3FFFF] text-[#323232] border rounded py-3 px-4 mt-3 mb-3"
+                        id="grid-Skills" type="text" placeholder="Skills" (change)="onaddskills($event)">
+                    <div class="flex justify-end space-x-6">
+                        <button (click)="goBack(stepper)"
+                            class="my-3 font-poppins font-semibold text-lg text-[#239E9F] border border-[#239E9F] bg-white px-5 py-2 rounded-3xl">Back</button>
+                        <button (click)="checkFinalScore()"
+                            class="my-3 font-poppins font-semibold text-lg text-white bg-[#239E9F] px-5 py-2 rounded-3xl">Save
+                            and Check Score</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Resume Template Section -->
+    <div class="Section2 bg-[#E9F6F6] rounded-3xl">
+        <div>
+            <div class="space-y-5">
+                <div class="flex justify-between gap-5 mt-2 mr-2">
+                    <div class="mt-4 ml-2">
+                        <button (click)="showHideResume()">
+                            <svg class="md:hidden" xmlns="http://www.w3.org/2000/svg" height="30" width="30"
+                                viewBox="0 0 448 512">
+                                <path fill="#63E6BE"
+                                    d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex mt-4 space-x-4 justify-end">
+                        <button (click)="selectTemplate()"
+                            class="rounded-2xl px-2 py-2 font-poppins text-lg text-center text-[#239E9F] border border-[#239E9F] hover:bg-[#239E9F] hover:text-white">Select
+                            Template</button>
+                        <button (click)="downloadPdf()"
+                            class="rounded-2xl px-2 py-2 font-poppins text-lg text-center bg-[#239E9F] text-white hover:text-[#239E9F] hover:bg-white border hover:border-[#239E9F]">Download</button>
+                    </div>
+                </div>
+                <div class="">
+                    <div class="border bg-white shadow-2xl w-[90%]  m-auto mb-2 container" id="resume"
+                        [innerHTML]="html"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>

@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities{
+    .paused{
+        animation-play-state:paused;
+    }
+}
+html, body {scroll-behavior: smooth; height: 100%; }
+/* 
+::-webkit-scrollbar {
+    width: 5px;
+} */
+ 
+#info1{
+    margin-left:0 !important;
+   }
+   #no-margin-left{
+       margin-left:0 !important;
+   }
+   .no-width{
+       width:0 !important;
+   }
+   /* Media query for small screens */
+   @media (max-width: 985px) {
+       #div1 {
+           display: flex !important;/* Change display to block for small screens */
+           flex-direction: column !important;
+       }
+       .names{
+           font-size:1.5rem !important;
+       }
+       .names2{
+           font-size:1.3rem !important;
+       }
+       #jobRoll2{
+           font-size:1rem !important;
+       }
+       #info1{
+           display: flex !important;
+           /* flex-direction: row !important; */
+           justify-content: space-between !important;
+           margin-top:1rem 0 1rem 0 !important;       
+           margin-left: 2rem !important;
+       }
+       #info2{
+           display: flex !important;
+           flex-direction: row !important;
+           justify-content: space-between !important;
+           margin-top:1rem 0 1rem 0 !important;
+               
+       }
+       .infoname1{
+           margin:0 !important;
+       }
+       .infoname2{
+           font-size:1rem !important;
+       }
+       #info-section{
+           margin-left:3rem !important;
+           display:flex !important;
+           justify-content:space-between !important;
+       }
+       /* #summeries{
+           margin-left:1rem;
+       } */
+       #details{
+           display:flex !important;
+           flex-direction:column !important;
+       }
+       #div-workexperience{
+           width:100% !important;
+       }
+       #skills-section{
+           padding-left:0 !important;
+           margin-left:3rem  !important;
+           width:100% !important;
+           margin-right: 25px !important;
+       }
+       #summeries{
+           margin-top:1rem !important;
+       }
+     #div-education{
+       width: 100% !important;
+     }
+   
+   }

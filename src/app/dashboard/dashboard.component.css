@@ -1,0 +1,44 @@
+.btnBG {
+    background-color: #E9F6F6;
+}
+ 
+.btnBGSelected {
+    background-color: #E9F5F5;
+}
+.btnBorder{
+    border: 2px solid #65BBBC;
+}
+.widthModal{
+    width: 600px;
+}
+.TextAreaWidth{
+    width: -webkit-fill-available;
+}
+
+::ng-deep .mat-mdc-menu-panel,
+::ng-deep .mat-mdc-card{
+    font-family: 'Poppins',sans-serif !important; 
+    text-transform: capitalize;
+    border-radius: 12px !important; 
+    width: 350px;
+    background-color: #239E9F !important;
+    color: white !important;
+    font-weight: 500;
+}
+
+::ng-deep .mat-mdc-card-content,
+::ng-deep .mdc-card__actions{
+    padding: 0 0 0 0 !important;
+}
+
+::ng-deep .mat-mdc-card-title{
+    margin: auto;
+    font-family: 'Poppins' !important;  
+    text-transform: uppercase;
+    font-weight: 700 !important;
+}
+
+/* 
+.touranchor--is-active{
+    background-color: black;
+} */

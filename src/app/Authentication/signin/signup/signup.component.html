@@ -1,0 +1,265 @@
+<div class="h-screen w-screen bg-cover bg-center container"
+    style="background: rgba(255, 255, 255, 0.5) url('../../../../assets/images/bgsignin.png'); ">
+    <div class="w-screen h-screen flex bg-[#239E9F]">
+        <div class="w-1/2 text-webkit-center self-center hidden md:block">
+            <img class="" src="../../../../assets/images/Group 427320778 (1).png" alt="">
+            <div class="text-center">
+                <div class="font-open_sans font-bold text-4xl leading-14 text-white">Escape the ATS Trap!</div>
+                <p class="font-open_sans text-lg font-normal leading-7 tracking-normal text-white">
+                    Craft your perfect resume effortlessly with our intuitive text editor. Choose from a variety of professionally designed templates and customize your resume content with ease. Stand out from the crowd and land your dream job with Resume Builder.
+                </p>
+            </div>
+        </div>
+        <div class="bg-white container rounded shadow-lg md:w-1/2 px-4 md:rounded-tl-[10rem] md:rounded-bl-[10rem]">
+            <div class="flex justify-end">
+                <a href="" class="space-x-3 rtl:space-x-reverse">
+                    <img src="../../../assets/images/Logo.png" class="" alt="Logo" />
+                </a>
+            </div>
+            <div class="min-h-[92%] content-center">
+            <!-- *ngif(signin) -->
+                <div [ngClass]="{'hidden':!signin}" class="flex justify-center items-center h-[90%]" [@fadeInOut]>
+                <div class="p-8 rounded w-full md:max-w-[65%]">
+                    <div class=" text-4xl font-semibold leading-60 tracking-normal text-center mb-6">Sign <span
+                            class="text-[#239E9F] underline">In</span></div>
+                    <div *ngIf="error" class="text-center bg-red-100">
+                        <p class="text-xl font-poppins"> <span
+                                class="text-2xl font-bold">{{error[0].trim()}}</span><br>{{error.slice(1).join(':').trim()}}
+                        </p>
+                    </div>
+                    <form [formGroup]="signinForm" class="" (ngSubmit)="signIn()">
+                        <label for="email"
+                            class="block mb-2 text-sm font-medium text-gray-900">Email</label>
+                        <div class="md:mb-6">
+                            <div class="relative ">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512">
+                                        <path
+                                            d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
+                                    </svg>
+                                </div>
+                                <input type="email" id="email" formControlName="emailID"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 "
+                                    placeholder="name@example.com">
+                            </div>
+                            <div *ngIf="signinForm.get('emailID')?.invalid && signinForm.get('emailID')?.dirty">
+                                <p *ngIf="signinForm.get('emailID')?.errors?.['required']" class="text-red-600">Email Id
+                                    is
+                                    required.</p>
+                                <p *ngIf="signinForm.get('emailID')?.errors?.['email']" class="text-red-600">Enter a
+                                    valid
+                                    email address</p>
+                            </div>
+                        </div>
+                        <label for="password"
+                            class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+                        <div class="md:mb-6 mb-2">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 576 512">
+                                        <path
+                                            d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z" />
+                                    </svg>
+                                </div>
+                                <input type="password" id="passwordsignin" formControlName="password"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 block w-full ps-10 p-2.5  placeholder-gray-400 focus:border-blue-500"
+                                    placeholder="******">
+                            </div>
+                            <div *ngIf="signinForm.get('password')?.invalid && signinForm.get('password')?.dirty">
+                                <p *ngIf="signinForm.get('password')?.errors?.['required']" class="text-red-600">
+                                    Password is required.</p>
+                                <p *ngIf="signinForm.get('password')?.errors?.['minlength']" class="text-red-600">
+                                    Password must be at least 8 characters long.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button type="submit" [disabled]="!signinForm.valid"
+                                class="w-full bg-[#239E9F] disabled:opacity-55 text-white py-2 px-4 mb-4 rounded focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 focus:ring-offset-gray-100 ">Sign
+                                In</button>
+                        </div>
+                    </form>
+                    <div class="text-center">
+                        <div class="text-center space-x-8 justify-center hidden md:flex font-poppins text-base font-medium leading-5 w-[90%] m-auto mb-2">
+                            <p>__________</p> <p>Or</p> <p>__________</p>
+                         </div>
+                        <!-- <div class="flex justify-center space-x-8 mb-6">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path
+                                    d="M0 32h214.6v214.6H0V32zm233.4 0H448v214.6H233.4V32zM0 265.4h214.6V480H0V265.4zm233.4 0H448V480H233.4V265.4z" />
+                            </svg>
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+                                <path
+                                    d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+                            </svg>
+                        </div> -->
+                        <p class="mt-4 text-sm text-gray-600 text-center">New to AICV <a
+                                class="text-[#239E9F] hover:underline" (click)="toggleSignin()">Sign Up</a> for free</p>
+                    </div>
+                </div>
+            </div>
+            <!-- *ngif(signup) -->
+            <div [ngClass]="{'hidden':!signup}" class="container flex justify-center items-center h-[90%]" [@fadeInOut]>
+                <div *ngIf="!otpScreen" class="rounded w-full md:max-w-[65%] justify-self-center">
+                    <form [formGroup]="signupForm" class="container" (ngSubmit)="signUp()">
+                        <div class="sm:text-4xl text-2xl font-semibold tracking-normal text-center sm:mb-2 mb-1">Sign <span
+                                class="text-[#239E9F] underline">Up</span></div>
+                        <label for="username"
+                            class="block mb-1 text-sm font-medium text-gray-900">Username</label>
+                        <div class="mb-2">
+                            <div class="relative ">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 448 512">
+                                        <path
+                                            d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112div78.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z" />
+                                    </svg>
+                                </div>
+                                <input type="text" id="username" formControlName="username"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lgfocus:border-blue-500 block w-full ps-10 p-2.5 placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500"
+                                    placeholder="Enter your full name here">
+                            </div>
+                            <div *ngIf="signupForm.get('username')?.invalid && signupForm.get('username')?.dirty">
+                                <p *ngIf="signupForm.get('username')?.errors?.['required']" class="text-red-600">
+                                    Name is required.</p>
+                                    <p *ngIf="signupForm.get('username')?.errors?.['pattern']" class="text-red-600">
+                                        Name must consist only of characters.
+                                      </p> 
+                            </div>
+                        </div>
+
+                        <label for="mobileNumber"
+                            class="block mb-1 text-sm font-medium text-gray-900">Mobile Number</label>
+                        <div class="mb-2">
+                            <div class="relative ">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512">
+                                        <path
+                                            d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z" />
+                                    </svg>
+                                </div>
+                                <input type="number" formControlName="mobileNumber" id="mobileNumber" name="mobileNumber"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 placeholder-gray-400 "
+                                    placeholder="Enter mobile number"
+                                    title="mobileNumber">
+                            </div>
+                            <div
+                                *ngIf="signupForm.get('mobileNumber')?.invalid && signupForm.get('mobileNumber')?.dirty">
+                                <p *ngIf="signupForm.get('mobileNumber')?.errors?.['required']" class="text-red-600">
+                                    Phone number is required.</p>
+                                    <p *ngIf="signupForm.get('mobileNumber')?.errors?.['pattern']" class="text-red-600">
+                                        Phone number must be 10 digits long.
+                                    </p>
+                            </div>
+                        </div>
+                        <label for="emailID"
+                            class="block mb-1 text-sm font-medium text-gray-900">Email</label>
+                        <div class="mb-2">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512">
+                                        <path
+                                            d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
+                                    </svg>
+                                </div>
+                                <input type="email" id="emailID" formControlName="emailID"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  placeholder-gray-400"
+                                    placeholder="Enter your email">
+                            </div>
+                            <div *ngIf="signupForm.get('emailID')?.invalid && signupForm.get('emailID')?.dirty">
+                                <p *ngIf="signupForm.get('emailID')?.errors?.['required']" class="text-red-600">
+                                    Email is required.</p>
+                                <p *ngIf="signupForm.get('emailID')?.errors?.['email']" class="text-red-600">
+                                    Please enter a valid email address.</p>
+                            </div>
+                        </div>
+                        <label for="password"
+                            class="block mb-1 text-sm font-medium text-gray-900">Password</label>
+                        <div class="mb-2">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 576 512">
+                                        <path
+                                            d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z" />
+                                    </svg>
+                                </div>
+                                <input type="password" id="password" formControlName="password"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 placeholder-gray-400"
+                                    placeholder="******">
+
+                            </div>
+                            <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.dirty">
+                                <p *ngIf="signupForm.get('password')?.errors?.['required']" class="text-red-600">
+                                    Password is required.</p>
+                                <p *ngIf="signupForm.get('password')?.errors?.['minlength']" class="text-red-600">
+                                    Password must be at least 8 characters long.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button type="submit"
+                                class="w-full bg-[#239E9F] text-white py-2 px-4 mb-4 rounded focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 focus:ring-offset-gray-100 ">Sign
+                                Up</button>
+                        </div>
+                    </form>
+                    <div class="">
+                        <div class="text-center space-x-8 justify-center hidden md:flex font-poppins text-base font-medium leading-5 w-[90%] m-auto mb-2">
+                           <p>__________</p> <p>Or</p> <p>__________</p>
+                        </div>
+                        <!-- <div class="flex justify-center space-x-8 my-2">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path
+                                    d="M0 32h214.6v214.6H0V32zm233.4 0H448v214.6H233.4V32zM0 265.4h214.6V480H0V265.4zm233.4 0H448V480H233.4V265.4z" />
+                            </svg>
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+                                <path
+                                    d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+                            </svg>
+                        </div> -->
+                        <p class="md:mt-4  text-sm text-gray-600 text-center">Already have an account? <a
+                                class="text-[#239E9F] hover:underline" (click)="toggleSignin()">Sign In</a></p>
+                    </div>
+                </div>
+                <div *ngIf="otpScreen" class="">
+                    <div class="bg-white p-8 rounded-lg shadow-md max-w-lg w-full">
+                        <h2 class="text-3xl font-semibold text-center mb-6 text-gray-800">Verify <span class="underline text-[#239E9F]">OTP</span></h2>
+                        <p class="text-gray-600 mb-8 font-poppins">Enter the 6 digit verification code that has been sent to your email <span class="font-medium font-poppins">{{signupForm.value.emailID}}</span></p>
+                            <div>
+                                <span>Enter OTP</span>
+                                <div class="flex justify-center flex-wrap mb-6">
+                                    <input #input1 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 mr-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, input2)">
+                                    <input #input2 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 mr-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, input3)">
+                                    <input #input3 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 mr-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, input4)">
+                                    <input #input4 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 mr-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, input5)">
+                                    <input #input5 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 mr-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, input6)">
+                                    <input #input6 type="text"
+                                        class="md:w-16 md:h-16 h-8 w-8 text-4xl text-center border border-gray-300 rounded-md mb-2 focus:outline-none focus:border-blue-500 transition duration-300"
+                                        placeholder="-" maxlength="1" (input)="onInputChange($event, null)">
+                                </div>
+                            </div>
+                        <button
+                            class="w-full bg-[#239E9F] text-white py-3 rounded-md transition duration-300"
+                            (click)="verifyOtp(input1.value, input2.value, input3.value, input4.value, input5.value, input6.value)">Verify OTP</button>
+                            <div class="flex justify-center my-4">
+                                <div class="font-poppins font-semibold ">Haven’t received your OTP yet? <span class="text-[#239E9F] underline cursor-pointer">Resend</span></div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
